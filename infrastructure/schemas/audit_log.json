@@ -1,0 +1,15 @@
+[
+  {"name": "session_id",           "type": "STRING",    "mode": "REQUIRED"},
+  {"name": "timestamp",            "type": "TIMESTAMP", "mode": "REQUIRED"},
+  {"name": "user_input_length",    "type": "INT64",     "mode": "NULLABLE"},
+  {"name": "agent_response_length","type": "INT64",     "mode": "NULLABLE"},
+  {"name": "intent",               "type": "STRING",    "mode": "NULLABLE"},
+  {"name": "tools_used",           "type": "STRING",    "mode": "REPEATED"},
+  {"name": "guardrail_results",    "type": "JSON",      "mode": "NULLABLE"},
+  {"name": "escalated",            "type": "BOOLEAN",   "mode": "NULLABLE"},
+  {"name": "escalation_id",        "type": "STRING",    "mode": "NULLABLE"},
+  {"name": "risk_level",           "type": "STRING",    "mode": "NULLABLE"},
+  {"name": "grounding_confidence", "type": "FLOAT64",   "mode": "NULLABLE"},
+  {"name": "language",             "type": "STRING",    "mode": "NULLABLE"},
+  {"name": "metadata",             "type": "JSON",      "mode": "NULLABLE"}
+]

@@ -1,0 +1,80 @@
+# Supported Benefit Programs
+# Defines programs the Citizen AI Agent can help with
+
+programs:
+  medicaid:
+    name: "Medicaid"
+    description: "Health insurance for low-income individuals and families"
+    administering_agency: "State Medicaid Office (federal oversight by CMS)"
+    eligibility_basis: "income"
+    fpl_threshold_key: "medicaid_expansion"
+    required_slots:
+      - monthly_income
+      - household_size
+      - state
+    optional_slots:
+      - age
+      - pregnant
+      - disability
+      - citizenship_status
+    application_url_template: "https://apply.{state}.gov/medicaid"
+
+  chip:
+    name: "CHIP (Children's Health Insurance Program)"
+    description: "Health coverage for children in families above Medicaid but below commercial"
+    administering_agency: "State Medicaid/CHIP Office"
+    eligibility_basis: "income"
+    fpl_threshold_key: "chip"
+    required_slots:
+      - monthly_income
+      - household_size
+      - state
+      - child_age
+    application_url_template: "https://apply.{state}.gov/chip"
+
+  snap:
+    name: "SNAP (Supplemental Nutrition Assistance Program)"
+    description: "Food assistance for low-income households"
+    administering_agency: "State SNAP Office (federal oversight by USDA FNS)"
+    eligibility_basis: "income"
+    fpl_threshold_key: "snap_gross"
+    required_slots:
+      - monthly_income
+      - household_size
+      - state
+    application_url_template: "https://apply.{state}.gov/snap"
+
+  wic:
+    name: "WIC (Women, Infants, and Children)"
+    description: "Nutrition assistance for pregnant women, new mothers, and young children"
+    administering_agency: "State WIC Agency"
+    eligibility_basis: "income"
+    fpl_threshold_key: "wic"
+    required_slots:
+      - monthly_income
+      - household_size
+      - state
+      - pregnant_or_child_under_5
+
+  housing:
+    name: "Housing Choice Voucher (Section 8)"
+    description: "Rental assistance for low-income families"
+    administering_agency: "Local Public Housing Authority (PHA)"
+    eligibility_basis: "income"
+    required_slots:
+      - monthly_income
+      - household_size
+      - state
+      - county
+
+  childcare:
+    name: "Child Care Subsidy"
+    description: "Financial assistance for child care costs"
+    administering_agency: "State Child Care Agency"
+    eligibility_basis: "income"
+    required_slots:
+      - monthly_income
+      - household_size
+      - state
+      - child_age
+      - employment_status

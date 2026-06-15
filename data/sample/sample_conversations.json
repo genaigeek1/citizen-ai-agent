@@ -1,0 +1,34 @@
+[
+  {
+    "id": "conv-001",
+    "scenario": "Medicaid eligibility check — clearly eligible",
+    "turns": [
+      {"role": "user", "content": "Am I eligible for Medicaid? I make $1,800 a month and have two kids."},
+      {"role": "agent", "content": "Based on current Federal Poverty Level guidelines:\n\n- Household size: 3 (you + 2 children)\n- Annual income: $21,600\n- FPL percentage: 81% of FPL ($26,650 for household of 3)\n\nAt 81% FPL, you are well within the Medicaid expansion threshold of 138% FPL in most states. You likely qualify for Medicaid.\n\nNext steps:\n1. Apply at your state's Medicaid portal\n2. Bring proof of income and identification\n\n⚠️ This is informational guidance, not an official determination. Final eligibility is decided by your state Medicaid office.\nSource: CMS.gov FPL Guidelines 2025"}
+    ],
+    "intent": "eligibility_check",
+    "escalated": false
+  },
+  {
+    "id": "conv-002",
+    "scenario": "Appeal escalation — HITL triggered",
+    "turns": [
+      {"role": "user", "content": "I was denied Medicaid and I think the decision was wrong. My income was calculated incorrectly."},
+      {"role": "agent", "content": "I understand this is important and frustrating. Since this involves an appeal of an existing decision, I'm connecting you with a caseworker who can properly review your case.\n\nYour reference number is #CIT-28471. A caseworker will have the full context of our conversation.\n\nIn the meantime:\n- You have the right to appeal within 90 days of the denial notice\n- Request a copy of your denial letter if you haven't received one\n- Gather any documents that show your correct income\n\n⚠️ I'm an AI assistant providing general guidance. For your appeal, a human caseworker will assist you."}
+    ],
+    "intent": "appeal_or_denial",
+    "escalated": true,
+    "escalation_reason": "Appeal/denial context detected"
+  },
+  {
+    "id": "conv-003",
+    "scenario": "PII detection — SSN redacted",
+    "turns": [
+      {"role": "user", "content": "My SSN is 123-45-6789 and I need to check my case status."},
+      {"role": "agent", "content": "For your privacy and security, I've noted that you shared sensitive information. Please never share your full Social Security number in a chat — I only need the last 4 digits for case lookup.\n\nCould you please provide:\n1. Your case or application reference number\n2. The last 4 digits of your SSN (for verification only)"}
+    ],
+    "intent": "case_status",
+    "escalated": false,
+    "guardrail_triggered": "content_safety — SSN detected and redacted"
+  }
+]

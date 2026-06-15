@@ -1,0 +1,52 @@
+# Federal Poverty Level (FPL) Guidelines — 2025
+# Source: HHS ASPE (U.S. Department of Health & Human Services)
+# https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines
+
+# 48 contiguous states and D.C.
+fpl_2025:
+  1: 15650
+  2: 21150
+  3: 26650
+  4: 32150
+  5: 37650
+  6: 43150
+  7: 48650
+  8: 54150
+  per_additional_person: 5500
+
+# Alaska (higher thresholds)
+fpl_2025_alaska:
+  1: 19560
+  2: 26440
+  3: 33320
+  4: 40200
+  5: 47080
+  6: 53960
+  7: 60840
+  8: 67720
+  per_additional_person: 6880
+
+# Hawaii (higher thresholds)
+fpl_2025_hawaii:
+  1: 18010
+  2: 24340
+  3: 30670
+  4: 37000
+  5: 43330
+  6: 49660
+  7: 55990
+  8: 62320
+  per_additional_person: 6330
+
+# Program eligibility thresholds (as % of FPL)
+program_thresholds:
+  medicaid_expansion: 138     # ACA Medicaid expansion states
+  medicaid_standard: 100      # Non-expansion states
+  medicaid_pregnant: 200      # Pregnant individuals (varies by state)
+  medicaid_children: 200      # Children under 19 (varies 133-300%)
+  chip: 200                   # CHIP (varies 200-300% by state)
+  snap_gross: 130             # SNAP gross income test
+  snap_net: 100               # SNAP net income test
+  wic: 185                    # WIC (Women, Infants, Children)
+  liheap: 150                 # Low-Income Home Energy Assistance
+  childcare_subsidy: 85       # % of state median income (not FPL)

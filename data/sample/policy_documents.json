@@ -1,0 +1,42 @@
+[
+  {
+    "id": "POL-001",
+    "program": "medicaid",
+    "title": "Medicaid Eligibility Overview",
+    "content": "Medicaid provides free or low-cost health coverage to eligible low-income adults, children, pregnant women, elderly adults, and people with disabilities. In states that expanded Medicaid, adults with incomes up to 138% of the Federal Poverty Level (FPL) qualify. Children typically qualify at higher income levels (200-300% FPL through CHIP).",
+    "source": "CMS.gov — Medicaid Eligibility",
+    "keywords": ["medicaid", "eligibility", "income", "qualify", "health coverage", "fpl"]
+  },
+  {
+    "id": "POL-002",
+    "program": "snap",
+    "title": "SNAP Eligibility Requirements",
+    "content": "To be eligible for SNAP, households must meet both gross and net income tests. Gross monthly income must be at or below 130% of the Federal Poverty Level. Net monthly income (after deductions for housing, dependent care, etc.) must be at or below 100% FPL. Most households must also meet an asset test of $2,750 ($4,250 if a household member is elderly or disabled).",
+    "source": "USDA FNS — SNAP Eligibility",
+    "keywords": ["snap", "food stamps", "eligibility", "income", "food assistance"]
+  },
+  {
+    "id": "POL-003",
+    "program": "medicaid",
+    "title": "Medicaid Application Process",
+    "content": "You can apply for Medicaid through your state's Medicaid agency, the Health Insurance Marketplace at HealthCare.gov, by phone, by mail, or in person at your local Medicaid office. You will need to provide proof of identity, income, residency, and citizenship or immigration status. Most states process applications within 45 days (90 days if disability determination is needed).",
+    "source": "CMS.gov — How to Apply for Medicaid",
+    "keywords": ["apply", "application", "documents", "how to", "process", "medicaid"]
+  },
+  {
+    "id": "POL-004",
+    "program": "chip",
+    "title": "CHIP Coverage for Children",
+    "content": "The Children's Health Insurance Program (CHIP) provides low-cost health coverage to children in families that earn too much to qualify for Medicaid but not enough to afford private coverage. In most states, children in families with incomes up to 200-300% FPL qualify for CHIP. Coverage includes routine check-ups, immunizations, doctor visits, prescriptions, dental and vision care, and hospital care.",
+    "source": "InsureKidsNow.gov",
+    "keywords": ["chip", "children", "kids", "health", "insurance", "child"]
+  },
+  {
+    "id": "POL-005",
+    "program": "medicaid",
+    "title": "Medicaid Appeals Process",
+    "content": "If your Medicaid application is denied, you have the right to appeal. You must file your appeal within 90 days of receiving the denial notice (some states allow 30 or 60 days). You can request a fair hearing, where an impartial hearing officer reviews your case. You may bring documents, witnesses, and a representative. If you appeal within 10 days, your benefits may continue during the appeal.",
+    "source": "CMS.gov — Medicaid Appeals",
+    "keywords": ["appeal", "denied", "denial", "fair hearing", "rights"]
+  }
+]

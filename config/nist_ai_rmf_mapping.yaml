@@ -1,0 +1,101 @@
+# NIST AI Risk Management Framework (AI RMF) Mapping
+# Maps Citizen AI Agent guardrails to NIST AI RMF functions
+# Reference: https://www.nist.gov/itl/ai-risk-management-framework
+
+govern:
+  GOVERN_1:
+    category: "Policies and procedures"
+    implementation:
+      - "guardrail_rules.yaml — all rules codified and version-controlled"
+      - "system_prompt.py — agent behavior policies in code"
+      - "supported_programs.yaml — approved program scope"
+    artifacts:
+      - config/guardrail_rules.yaml
+      - src/agent/system_prompt.py
+
+  GOVERN_2:
+    category: "Accountability"
+    implementation:
+      - "audit_logger.py — every interaction archived with metadata"
+      - "BigQuery audit_log table — immutable audit trail"
+      - "Session tracking with unique IDs"
+    artifacts:
+      - src/guardrails/audit_logger.py
+      - infrastructure/schemas/audit_log.json
+
+map:
+  MAP_1:
+    category: "AI system context"
+    implementation:
+      - "System deployed for citizen benefit eligibility screening"
+      - "High-impact context: responses affect benefit access"
+      - "Users may be vulnerable populations"
+    risk_context: "HIGH — incorrect eligibility guidance could deny benefits"
+
+  MAP_3:
+    category: "Risks identified"
+    risks:
+      - name: "Hallucinated eligibility criteria"
+        likelihood: "medium"
+        impact: "high"
+        mitigation: "grounding_check.py — verify against policy source"
+      - name: "Demographic bias in responses"
+        likelihood: "medium"
+        impact: "high"
+        mitigation: "fairness_monitor.py — continuous demographic parity checks"
+      - name: "PII exposure"
+        likelihood: "low"
+        impact: "critical"
+        mitigation: "content_safety.py — PII detection and redaction"
+      - name: "Binding determination made by AI"
+        likelihood: "low"
+        impact: "critical"
+        mitigation: "hitl_escalation.py — all edge cases routed to humans"
+
+measure:
+  MEASURE_1:
+    category: "Metrics defined"
+    metrics:
+      - name: "Grounding accuracy"
+        description: "% of responses verified against official policy source"
+        target: ">= 95%"
+        measurement: "grounding_check.py confidence score"
+      - name: "Demographic parity"
+        description: "Max disparity across protected groups"
+        target: "<= 5%"
+        measurement: "fairness_monitor.py evaluate()"
+      - name: "HITL escalation rate"
+        description: "% of interactions escalated to humans"
+        target: "5-15% (too low = missing risks, too high = not useful)"
+      - name: "Disclaimer compliance"
+        description: "% of eligibility responses with required disclaimer"
+        target: "100%"
+
+  MEASURE_2:
+    category: "Evaluated regularly"
+    implementation:
+      - "tests/test_fairness.py — automated bias evaluation"
+      - "tests/test_guardrails.py — guardrail validation tests"
+      - "notebooks/03_fairness_evaluation.ipynb — human review"
+
+manage:
+  MANAGE_1:
+    category: "Risk mitigated"
+    controls:
+      - "Content safety filter on all inputs/outputs"
+      - "Grounding verification on all factual claims"
+      - "Mandatory disclaimers on eligibility responses"
+
+  MANAGE_2:
+    category: "Monitored continuously"
+    implementation:
+      - "Cloud Monitoring dashboards for agent metrics"
+      - "Alert policies for guardrail trigger spikes"
+      - "Weekly fairness report generation"
+
+  MANAGE_4:
+    category: "Escalation procedures"
+    implementation:
+      - "HITL pipeline for high-risk decisions"
+      - "Caseworker receives full conversation context"
+      - "Citizen gets reference number for follow-up"

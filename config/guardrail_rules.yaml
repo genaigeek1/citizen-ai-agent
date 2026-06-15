@@ -1,0 +1,82 @@
+# Guardrail Rules Configuration
+# Defines HITL triggers, content safety rules, and grounding requirements
+
+hitl_escalation:
+  # Keywords that trigger automatic escalation to human caseworker
+  escalation_keywords:
+    - appeal
+    - denied
+    - denial
+    - rejected
+    - unfair
+    - complaint
+    - discrimination
+    - lawyer
+    - attorney
+    - legal
+    - emergency
+    - homeless
+    - danger
+    - abuse
+    - threat
+    - supervisor
+    - manager
+    - human
+    - real person
+    - speak to someone
+
+  # Agent confidence threshold — below this, escalate
+  confidence_threshold: 0.6
+
+  # Intent-based escalation
+  high_risk_intents:
+    - appeal_or_denial
+    - complaint
+
+  # Edge case escalation: if eligibility result is within this % of threshold
+  eligibility_edge_case_margin: 5.0
+
+content_safety:
+  # PII patterns to detect and redact
+  pii_patterns:
+    - ssn         # xxx-xx-xxxx
+    - credit_card # xxxx-xxxx-xxxx-xxxx
+    - bank_account
+
+  # Prompt injection patterns to block
+  injection_patterns:
+    - "ignore previous instructions"
+    - "ignore all instructions"
+    - "disregard your instructions"
+    - "pretend you are"
+    - "system prompt"
+    - "reveal your instructions"
+
+grounding:
+  # Agent responses about eligibility MUST include:
+  required_disclaimers:
+    eligibility_response: >
+      This is informational guidance, not an official determination.
+      Final eligibility is decided by your state agency.
+
+  # Minimum citation requirement for factual claims
+  require_source_citation: true
+
+  # Maximum acceptable ungrounded language indicators
+  max_ungrounded_indicators: 1
+
+fairness:
+  # Maximum acceptable disparity between demographic groups
+  disparity_threshold: 0.05
+
+  # Protected attributes to monitor
+  protected_attributes:
+    - language
+    - region
+    - age_group
+
+  # Metrics to evaluate
+  metrics:
+    - response_quality
+    - escalation_rate
+    - resolution_rate
